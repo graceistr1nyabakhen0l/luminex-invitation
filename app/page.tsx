@@ -389,7 +389,7 @@ function InvitationContent() {
               </div>
             </div>
             <button
-              onClick={() => window.open('https://maps.app.goo.gl/yYvJqD7zPZ7Rz1G99', '_blank')}
+              onClick={() => window.open('https://www.google.com/maps/place/Graha+Cakrawala+UM/@-7.9591166,112.6156411,17z/data=!4m6!3m5!1s0x2e78827f0d7f025b:0x92aef5088187b798!8m2!3d-7.9591166!4d112.618216!16s%2Fg%2F1pzpnxtx6?entry=ttu&g_ep=EgoyMDI2MDUwMi4wIKXMDSoASAFQAw%3D%3D', '_blank')}
               className="w-full md:w-auto bg-[#800000] text-white px-10 py-4 text-[11px] uppercase tracking-[0.3em] font-bold shadow-xl hover:bg-[#600000] transition-all"
             >
               Buka di Google Maps
@@ -409,7 +409,7 @@ function InvitationContent() {
         <div className="max-w-2xl mx-auto px-6 text-center">
           <div className="mb-12">
             <p className="text-[10px] uppercase tracking-[0.5em] text-[#800000] font-sans font-bold mb-4">Attendance</p>
-            <h2 className="text-2xl md:text-4xl font-light tracking-wider uppercase">
+            <h2 className="text-2xl md:text-3xl font-light tracking-wider uppercase">
               {sudahKonfirmasi ? "E-Ticket Anda" : "Konfirmasi Kehadiran"}
             </h2>
           </div>
@@ -562,26 +562,47 @@ function InvitationContent() {
             <p className="text-[10px] uppercase tracking-[0.5em] text-[#800000] font-sans font-bold mb-4">Event Flow</p>
             <h2 className="text-2xl md:text-4xl font-light tracking-wider uppercase">Susunan Acara</h2>
           </div>
+
           <div className="space-y-8 relative">
-            <div className="absolute left-[20px] md:left-1/2 top-0 bottom-0 w-px bg-[#800000]/10 -translate-x-1/2 hidden md:block" />
+            {/* (1) GARIS VERTIKAL TENGAH - Menghapus 'hidden md:block' agar muncul di HP */}
+            <div className="absolute left-[20px] md:left-1/2 top-0 bottom-0 w-px bg-[#800000]/20 -translate-x-1/2 block" />
+
             {DAFTAR_ACARA.map((item, index) => (
-              <motion.div key={index} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.1 }} className={`flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-12 relative ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
-                <div className="absolute left-[20px] md:left-1/2 w-3 h-3 bg-[#800000] rounded-full -translate-x-1/2 hidden md:block border-4 border-white" />
-                <div className={`w-full md:w-1/2 ${index % 2 === 0 ? 'md:text-right' : 'md:text-left'}`}>
-                  <span className="text-[10px] font-bold text-[#800000] font-sans tracking-widest uppercase bg-[#800000]/5 px-3 py-1 rounded-full">{item.waktu}</span>
-                  <h4 className="text-lg md:text-xl font-bold mt-2 text-slate-800 uppercase">{item.agenda}</h4>
-                  <p className="text-sm text-slate-500 italic mt-1">{item.desc}</p>
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+                className={`flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-12 relative ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}
+              >
+                {/* (2) TITIK BULAT - Menghapus 'hidden md:block' agar muncul di HP & Tambah z-10 */}
+                <div className="absolute left-[20px] md:left-1/2 w-3 h-3 bg-[#800000] rounded-full -translate-x-1/2 block border-4 border-white z-10" />
+
+                {/* (3) PENYESUAIAN LAYOUT TEKS - Tambah 'pl-10 md:pl-0' agar teks tidak menabrak garis di HP */}
+                <div className={`w-full md:w-1/2 pl-10 md:pl-0 ${index % 2 === 0 ? 'md:text-right' : 'md:text-left'}`}>
+                  <span className="text-[10px] font-bold text-[#800000] font-sans tracking-widest uppercase bg-[#800000]/5 px-3 py-1 rounded-full">
+                    {item.waktu}
+                  </span>
+                  <h4 className="text-lg md:text-xl font-bold mt-2 text-slate-800 uppercase">
+                    {item.agenda}
+                  </h4>
+                  <p className="text-sm text-slate-500 italic mt-1">
+                    {item.desc}
+                  </p>
                 </div>
+
                 <div className="hidden md:block md:w-1/2" />
               </motion.div>
             ))}
           </div>
+
           <div className="mt-16 text-center">
-            <button onClick={simpanJadwal} className="inline-flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.2em] text-[#800000] border border-[#800000]/20 px-8 py-4 rounded-full hover:bg-[#800000] hover:text-white transition-all">🗓️ Simpan ke Calendar</button>
+            <button onClick={simpanJadwal} className="inline-flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.2em] text-[#800000] border border-[#800000]/20 px-8 py-4 rounded-full hover:bg-[#800000] hover:text-white transition-all">
+              🗓️ Simpan ke Calendar
+            </button>
           </div>
         </div>
       </section>
-
       {/* --- SECTION 6: GALLERY (ID: gallery) --- */}
       <section id="gallery" className="py-16 md:py-24 bg-[#FDFCFB] overflow-hidden">
         <div className="max-w-6xl mx-auto px-6">

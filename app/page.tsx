@@ -273,8 +273,12 @@ function InvitationContent() {
             <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/linen-paper.png')]" />
             <div className="z-10 space-y-10 flex flex-col items-center">
               <span className="text-[10px] tracking-[0.5em] text-white/50 uppercase font-sans font-bold">Undangan Resmi</span>
-              <div className="w-24 h-24 bg-[#B19358] rounded-full shadow-2xl flex items-center justify-center border-4 border-[#C9B17D] animate-pulse">
-                <span className="text-white text-3xl">⚜️</span>
+              <div className="w-24 h-24 bg-[#F6F4F1] rounded-full shadow-2xl flex items-center justify-center border-4 border-[#F6F4F1] animate-pulse">
+                <img
+                  src="/logo-smktelkom.png" // Pastikan file ada di folder public
+                  alt="Logo SMK Telkom"
+                  className="w-20 h-20 object-contain" // Ukuran logo di dalam lingkaran
+                />
               </div>
               <div className="space-y-4">
                 <h1 className="text-4xl md:text-6xl text-white font-light tracking-widest uppercase">Luminex 32</h1>
@@ -315,7 +319,7 @@ function InvitationContent() {
         <div className="z-10 flex flex-col items-center max-w-4xl w-full">
           {/* Logo & Subtitle */}
           <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="mb-6 flex flex-col items-center">
-            <img src="/logo-smk.png" alt="Logo" className="w-full h-24 md:w-32 md:h-32 object-contain mb-4" />
+            <img src="/logo-smk.png" alt="Logo" className="w-full h-24 md:w-35 md:h-32 object-contain mb-4" />
             <span className="text-white/60 text-[10px] md:text-xs uppercase tracking-[0.6em] font-sans font-bold">Official Invitation</span>
           </motion.div>
 
